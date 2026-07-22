@@ -1,0 +1,24 @@
+# Virtual environments & node modules
+venv/
+.venv/
+node_modules/
+dist/
+
+# Environment variables & secrets
+.env
+*.env
+
+# Uploaded test files
+uploads/
+*.pdf
+
+# Python cache & logs
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+
+# OS & IDE files
+.DS_Store
+.vscode/
+.idea/
