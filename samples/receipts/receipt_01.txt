@@ -1,0 +1,30 @@
+**************************************************
+             ACME WIDGET CORPORATION              
+      123 Industrial Way, Springfield, IL         
+                Tax ID: 12-3456789                
+**************************************************
+
+Receipt Number:   INV-2024-0715
+Transaction Date: 2024-07-15
+Transaction Time: 14:30:15
+Payment Method:   Wire Transfer
+Reference No:     FNBKUS33
+
+--------------------------------------------------
+Item                        Qty   Unit     Total  
+--------------------------------------------------
+Widget Model X1 - Heavy D.  100  $150.00  $15000.00
+Widget Model Y2 - Premium    50  $225.50  $11275.00
+Installation Kit (Set of 3)  30   $45.00   $1350.00
+Expedited Shipping & Handl.   1  $350.00    $350.00
+--------------------------------------------------
+
+Subtotal:     $27975.00
+Sales Tax:     $2238.00
+Total Amount: $30213.00
+
+Tip Amount:       $0.00
+Change Returned:  $0.00
+
+Notes: Please reference Invoice Number INV-2024-0715 with your payment.
+Thank you for your business!

@@ -1,0 +1,45 @@
+{
+  "document_type": "receipt",
+  "receipt_number": "INV-2024-0715",
+  "transaction_date": "2024-07-15",
+  "transaction_time": "14:30:15",
+  "merchant_name": "ACME Widget Corporation",
+  "merchant_address": "123 Industrial Way, Springfield, IL",
+  "merchant_tax_id": "12-3456789",
+  "currency": "USD",
+  "subtotal": "27975.00",
+  "tax_amount": "2238.00",
+  "total_amount": "30213.00",
+  "tip_amount": "0.00",
+  "change_amount": "0.00",
+  "payment": {
+    "method": "Wire Transfer",
+    "reference_number": "FNBKUS33"
+  },
+  "line_items": [
+    {
+      "description": "Widget Model X1 - Heavy D.",
+      "quantity": "100.0",
+      "unit_price": "150.00",
+      "line_total": "15000.00"
+    },
+    {
+      "description": "Widget Model Y2 - Premium",
+      "quantity": "50.0",
+      "unit_price": "225.50",
+      "line_total": "11275.00"
+    },
+    {
+      "description": "Installation Kit (Set of 3)",
+      "quantity": "30.0",
+      "unit_price": "45.00",
+      "line_total": "1350.00"
+    },
+    {
+      "description": "Expedited Shipping & Handl.",
+      "quantity": "1.0",
+      "unit_price": "350.00",
+      "line_total": "350.00"
+    }
+  ]
+}

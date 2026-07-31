@@ -1,0 +1,24 @@
+{
+  "document_type": "receipt",
+  "receipt_number": "R-39281",
+  "transaction_date": "2026-07-20",
+  "transaction_time": "10:15:00",
+  "merchant_name": "HARBOR MARKET",
+  "currency": "USD",
+  "subtotal": "25.00",
+  "tax_amount": "2.00",
+  "total_amount": "27.00",
+  "payment": {
+    "method": "Credit Card",
+    "card_type": "Visa",
+    "card_last_four": "4242"
+  },
+  "line_items": [
+    {
+      "description": "Organic Coffee Beans",
+      "quantity": "2.0",
+      "unit_price": "12.50",
+      "line_total": "25.00"
+    }
+  ]
+}
