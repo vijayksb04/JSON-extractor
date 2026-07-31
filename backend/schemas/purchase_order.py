@@ -1,3 +1,4 @@
+# Purpose: Defines the Pydantic schema model for purchase order document extraction.
 from typing import List, Optional
 from pydantic import Field
 

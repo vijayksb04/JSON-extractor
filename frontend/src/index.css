@@ -1,3 +1,4 @@
+/* Purpose: Global stylesheet defining design system CSS variables, themes, animations, and component styling. */
 :root {
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-heading: 'Outfit', system-ui, -apple-system, sans-serif;

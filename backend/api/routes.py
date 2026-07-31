@@ -1,3 +1,4 @@
+# Purpose: Defines main API blueprint and health check endpoints.
 from flask import Blueprint, jsonify
 
 from api.upload import upload_bp

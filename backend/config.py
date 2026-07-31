@@ -1,3 +1,4 @@
+# Purpose: Centralizes application environment variables and configuration settings for Flask and Gemini.
 import os
 from pathlib import Path
 from dotenv import load_dotenv

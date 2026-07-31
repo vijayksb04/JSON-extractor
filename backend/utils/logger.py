@@ -1,5 +1,6 @@
 
 
+# Purpose: Sets up application logging to console and file destination.
 import logging
 import os
 

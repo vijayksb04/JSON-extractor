@@ -1,3 +1,4 @@
+# Purpose: Provides base prompt template for zero-shot LLM document extraction.
 from langchain_core.prompts import PromptTemplate
 
 

@@ -1,5 +1,5 @@
 
-# backend/schemas/base.py
+# Purpose: Defines base Pydantic models, common line items, payment models, and money normalization utilities.
 
 from datetime import date
 from decimal import Decimal, InvalidOperation

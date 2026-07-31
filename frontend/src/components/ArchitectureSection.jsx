@@ -1,3 +1,4 @@
+// Purpose: Embedded section component describing pipeline processing steps and verification engine details.
 import React, { useState } from 'react';
 import { 
   UploadCloud, 

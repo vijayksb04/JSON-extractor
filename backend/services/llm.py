@@ -1,3 +1,4 @@
+# Purpose: Encapsulates Google Gemini API client setup, file attachment prep, and text/JSON generation.
 import json
 import re
 from pathlib import Path

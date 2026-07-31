@@ -1,3 +1,4 @@
+# Purpose: Defines LLM prompt template for structured purchase order data extraction.
 from langchain_core.prompts import PromptTemplate
 
 

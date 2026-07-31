@@ -1,3 +1,4 @@
+# Purpose: Flask application entry point that initializes app, configures CORS, and registers API routes.
 from flask import Flask
 from flask_cors import CORS
 

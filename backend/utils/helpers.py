@@ -1,3 +1,4 @@
+# Purpose: Helper functions for validating filenames, generating UUID names, saving uploads, and file cleanup.
 import os
 import uuid
 

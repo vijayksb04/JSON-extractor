@@ -1,3 +1,4 @@
+# Purpose: Performs document text evidence verification and financial math sanity checks.
 """Evidence matching and financial sanity checks for invoice-like documents."""
 
 import re

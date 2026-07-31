@@ -1,3 +1,4 @@
+// Purpose: Renders file drag-and-drop dropzone, text input paste tab, and sample document selector.
 import React, { useState, useRef } from 'react';
 import { 
   FileUp, 

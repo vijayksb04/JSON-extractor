@@ -1,3 +1,4 @@
+// Purpose: Displays extracted document JSON data, confidence metrics breakdown, and validation audit checks.
 import React, { useState } from 'react';
 import { 
   Check, 

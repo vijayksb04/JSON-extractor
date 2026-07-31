@@ -1,3 +1,4 @@
+// Purpose: Main React root component managing app layout, upload state, extraction views, and modals.
 import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { FileUpload } from './components/FileUpload';

@@ -1,3 +1,4 @@
+# Purpose: Defines the Pydantic schema model for payment receipt document extraction.
 from datetime import date, time
 from decimal import Decimal
 from typing import Literal, Optional

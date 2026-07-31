@@ -1,3 +1,4 @@
+# Purpose: Extracts raw text content from PDF documents using pypdf reader.
 from pathlib import Path
 from pypdf import PdfReader
 

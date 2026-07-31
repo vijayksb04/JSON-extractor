@@ -1,3 +1,4 @@
+# Purpose: Defines the Pydantic schema model for invoice document extraction.
 from datetime import date
 from decimal import Decimal
 from typing import Literal, Optional

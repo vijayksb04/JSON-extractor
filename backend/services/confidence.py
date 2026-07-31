@@ -1,3 +1,4 @@
+# Purpose: Calculates confidence, completeness, and verification scores for extracted fields.
 from typing import Any
 
 

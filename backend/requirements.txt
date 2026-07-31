@@ -1,3 +1,4 @@
+# Purpose: Lists Python library dependencies required to build and run the backend application.
 Flask==3.1.1
 Flask-Cors==6.0.1
 

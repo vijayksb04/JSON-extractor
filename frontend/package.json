@@ -1,4 +1,5 @@
 {
+  "//": "Purpose: Defines npm dependencies and build scripts for the React frontend application.",
   "name": "structured-extraction-frontend",
   "private": true,
   "version": "1.0.0",

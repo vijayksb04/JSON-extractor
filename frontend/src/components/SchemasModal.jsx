@@ -1,3 +1,4 @@
+// Purpose: Renders modal displaying supported document types, schema field definitions, and validation rules.
 import React, { useState } from 'react';
 import { 
   X, 

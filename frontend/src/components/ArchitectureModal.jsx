@@ -1,3 +1,4 @@
+// Purpose: Modal component visualizing the end-to-end architecture pipeline and extraction flowchart.
 import React, { useState } from 'react';
 import { 
   X, 

@@ -1,3 +1,4 @@
+// Purpose: Renders application header navigation bar with branding, theme toggles, and status badges.
 import React from 'react';
 import { FileText, Cpu, Moon, Sun, ShieldCheck, Wifi, WifiOff } from 'lucide-react';
 

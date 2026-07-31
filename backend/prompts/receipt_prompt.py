@@ -1,3 +1,4 @@
+# Purpose: Contains LLM prompt template for structured receipt data extraction.
 RECEIPT_PROMPT = """
 You are an expert receipt information extraction system.
 

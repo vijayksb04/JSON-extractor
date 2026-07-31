@@ -1,3 +1,4 @@
+# Purpose: Contains LLM prompt template for structured invoice data extraction.
 INVOICE_PROMPT = """
 You are an expert invoice information extraction system.
 

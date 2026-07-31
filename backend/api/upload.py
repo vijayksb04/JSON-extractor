@@ -1,3 +1,4 @@
+# Purpose: Defines document upload API endpoint for document processing, validation, and scoring.
 from flask import Blueprint, jsonify, request
 
 from config import Config

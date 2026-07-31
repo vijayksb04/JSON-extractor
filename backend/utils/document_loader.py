@@ -1,3 +1,4 @@
+# Purpose: Extracts text from files (PDF, TXT) and determines when visual Gemini vision processing is required.
 from pathlib import Path
 
 from config import Config

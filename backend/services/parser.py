@@ -1,3 +1,4 @@
+# Purpose: Converts Pydantic schemas to instructions and passes prompts to LLM service for JSON parsing.
 from typing import Any
 
 from services.llm import get_llm

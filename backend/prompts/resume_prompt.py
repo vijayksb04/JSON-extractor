@@ -1,3 +1,4 @@
+# Purpose: Defines LLM prompt template for structured resume data extraction.
 from langchain_core.prompts import PromptTemplate
 
 

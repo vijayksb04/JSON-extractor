@@ -1,3 +1,4 @@
+# Purpose: Orchestrates document classification, schema selection, and document parsing.
 from services.classifier import DocumentClassifier
 from services.parser import DocumentParser
 from exceptions import ExtractionError
