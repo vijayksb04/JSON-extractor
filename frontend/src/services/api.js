@@ -1,7 +1,7 @@
 const API_BASE_URL = 'http://localhost:5001';
 
 /**
- * Uploads a file (PDF, DOC, DOCX, TXT) to the extraction backend
+ * Uploads a PDF, TXT, JPG, or JPEG document to the extraction backend
  * @param {File} file 
  * @param {Function} onProgress 
  * @returns {Promise<Object>}

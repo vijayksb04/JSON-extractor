@@ -46,7 +46,7 @@ export function ArchitectureModal({ isOpen, onClose }) {
       icon: Layers,
       color: '#ec4899',
       badge: 'Classification',
-      details: 'Classifies document into one of 5 supported domains: Invoice, Resume, Medical Record, Purchase Order, or Survey.'
+      details: 'Classifies document into one of the supported financial document domains: Invoice or Receipt.'
     },
     {
       id: 4,
@@ -55,16 +55,16 @@ export function ArchitectureModal({ isOpen, onClose }) {
       icon: Database,
       color: '#f59e0b',
       badge: 'Orchestration',
-      details: 'Dynamically selects the matching Pydantic schema (e.g. `InvoiceSchema`, `ResumeSchema`) and domain-tailored prompt template.'
+      details: 'Dynamically selects the matching Pydantic schema (e.g. Invoice, Receipt) and domain-tailored prompt template.'
     },
     {
       id: 5,
-      title: 'DeepSeek / Gemini',
+      title: 'Gemini 2.5 Flash',
       short: 'LLM Extraction Engine',
       icon: Bot,
       color: '#e11d48',
       badge: 'AI Core',
-      details: 'Executes DeepSeek-V3 / Gemini model with strict JSON formatting guidelines, prohibiting hallucinations or missing value inferencing.'
+      details: 'Executes Gemini 2.5 Flash with strict OpenAPI JSON schema enforcement, vision support, and zero hallucination rules.'
     },
     {
       id: 6,

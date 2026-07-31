@@ -1,0 +1,13 @@
+ACME OFFICE SUPPLIES
+Invoice No: INV-1042
+Invoice Date: July 20, 2026
+Due Date: August 19, 2026
+Bill To: Northwind Ltd.
+
+Description              Qty    Unit Price    Amount
+Printer Paper             10       $4.50      $45.00
+Ink Cartridge              2      $30.00      $60.00
+
+Subtotal: $105.00
+Tax: $8.40
+Total: $113.40

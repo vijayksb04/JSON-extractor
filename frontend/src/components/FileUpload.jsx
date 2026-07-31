@@ -50,10 +50,10 @@ export function FileUpload({ onStartUpload, isLoading, uploadProgress, onSelectS
 
   const validateAndSetFile = (file) => {
     const ext = file.name.split('.').pop().toLowerCase();
-    if (['pdf', 'doc', 'docx', 'txt'].includes(ext)) {
+    if (['pdf', 'txt', 'jpg', 'jpeg'].includes(ext)) {
       setSelectedFile(file);
     } else {
-      alert('Supported file formats: PDF, DOC, DOCX, and TXT.');
+      alert('Supported file formats: PDF, TXT, JPG, and JPEG.');
     }
   };
 
@@ -104,7 +104,7 @@ export function FileUpload({ onStartUpload, isLoading, uploadProgress, onSelectS
           margin: '0 auto',
           fontWeight: 400
         }}>
-          Convert your PDF, DOC, and Text documents into clean, validated JSON with high-precision AI models.
+          Convert invoices and receipts from PDF, text, or JPEG into clean, validated JSON.
         </p>
       </div>
 
@@ -135,7 +135,7 @@ export function FileUpload({ onStartUpload, isLoading, uploadProgress, onSelectS
           }}
         >
           <FileUp size={18} />
-          Upload File (PDF / DOC / TXT)
+          Upload File (PDF / TXT / JPG)
         </button>
 
         <button
@@ -180,7 +180,7 @@ export function FileUpload({ onStartUpload, isLoading, uploadProgress, onSelectS
               type="file"
               ref={fileInputRef}
               onChange={handleFileChange}
-              accept=".pdf,.doc,.docx,.txt"
+              accept=".pdf,.txt,.jpg,.jpeg"
               style={{ display: 'none' }}
               id="file-upload-input"
             />
@@ -212,7 +212,7 @@ export function FileUpload({ onStartUpload, isLoading, uploadProgress, onSelectS
                     }}
                   >
                     <FolderPlus size={28} />
-                    Select PDF file
+                    Select document
                   </button>
                 </div>
 
@@ -222,7 +222,7 @@ export function FileUpload({ onStartUpload, isLoading, uploadProgress, onSelectS
                   fontWeight: 500,
                   marginTop: '0.75rem'
                 }}>
-                  or drop PDF, DOC, or TXT file here
+                  or drop a PDF, TXT, JPG, or JPEG file here
                 </p>
               </div>
             ) : (
@@ -298,7 +298,7 @@ export function FileUpload({ onStartUpload, isLoading, uploadProgress, onSelectS
             <textarea
               value={pastedText}
               onChange={(e) => setPastedText(e.target.value)}
-              placeholder="Paste raw invoice text, resume details, purchase order summary, or medical notes..."
+              placeholder="Paste raw invoice or receipt text..."
               rows={8}
               disabled={isLoading}
               style={{
@@ -350,7 +350,7 @@ export function FileUpload({ onStartUpload, isLoading, uploadProgress, onSelectS
         gap: '1rem',
         textAlign: 'center'
       }}>
-        {['Invoice', 'Resume', 'Medical Record', 'Purchase Order', 'Survey Response'].map((type) => (
+        {['Invoice', 'Receipt'].map((type) => (
           <div
             key={type}
             className="glass-panel"

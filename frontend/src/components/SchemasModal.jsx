@@ -1,49 +1,19 @@
 import React, { useState } from 'react';
 import { 
   X, 
-  FileText, 
   Receipt, 
-  Stethoscope, 
-  ShoppingCart, 
-  ClipboardList,
   CheckCircle2,
   Copy,
-  Check,
-  Code
+  Check
 } from 'lucide-react';
 
-export function SchemasModal({ isOpen, onClose, initialType = 'Resume' }) {
+export function SchemasModal({ isOpen, onClose, initialType = 'Invoice' }) {
   const [selectedSchema, setSelectedSchema] = useState(initialType);
   const [copied, setCopied] = useState(false);
 
   if (!isOpen) return null;
 
   const schemaDefinitions = [
-    {
-      id: 'Resume',
-      name: 'Resume / CV',
-      icon: FileText,
-      color: '#3b82f6',
-      description: 'Parses candidate profile details, contact information, work history, and tech stack skills.',
-      exampleJSON: {
-        full_name: "John Doe",
-        email: "johndoe@example.com",
-        phone: "+1 (555) 019-2834",
-        location: "San Francisco, CA, USA",
-        education: [
-          "Bachelor of Science in Computer Science - State University (3.9 GPA)"
-        ],
-        experience: [
-          "Senior Software Engineer - Tech Solutions Inc. (2022 - Present)",
-          "Full Stack Developer Intern - Innovation Labs (2021 - 2022)"
-        ],
-        skills: ["Python", "JavaScript", "TypeScript", "React.js", "Node.js", "Docker", "REST APIs"],
-        projects: [
-          "AI Document Processing Pipeline",
-          "Distributed Rate Limiter Service"
-        ]
-      }
-    },
     {
       id: 'Invoice',
       name: 'Invoice',
@@ -65,68 +35,33 @@ export function SchemasModal({ isOpen, onClose, initialType = 'Resume' }) {
       }
     },
     {
-      id: 'Medical Record',
-      name: 'Medical Record',
-      icon: Stethoscope,
-      color: '#10b981',
-      description: 'Parses patient demographics, clinical diagnoses, vital stats, and prescribed medications.',
+      id: 'Receipt',
+      name: 'Receipt',
+      icon: Receipt,
+      color: '#0f766e',
+      description: 'Extracts point-of-sale details, merchant metadata, payment information, taxes, and purchased line items.',
       exampleJSON: {
-        patient_name: "Eleanor Vance",
-        dob: "1988-04-12",
-        gender: "Female",
-        doctor_name: "Dr. Aris Thorne, MD",
-        visit_date: "2026-07-15",
-        primary_diagnosis: "Acute Bronchitis (ICD-10 J20.9)",
-        vital_signs: {
-          blood_pressure: "120/80 mmHg",
-          heart_rate: "72 bpm",
-          temperature: "98.6 °F"
-        },
-        prescriptions: [
-          "Amoxicillin 500mg - 1 tablet 3x daily for 7 days"
-        ]
-      }
-    },
-    {
-      id: 'Purchase Order',
-      name: 'Purchase Order',
-      icon: ShoppingCart,
-      color: '#f59e0b',
-      description: 'Extracts procurement order numbers, shipping destinations, supplier terms, and ordered items.',
-      exampleJSON: {
-        po_number: "PO-77401-X",
-        order_date: "2026-07-18",
-        buyer_name: "Logistics Division Corp",
-        vendor_name: "Industrial Automation Supplies",
-        shipping_address: "500 Supply Chain Blvd, Suite 400, Austin, TX",
-        total_cost: 14800.50,
-        items: [
-          { part_number: "ARM-X90", description: "Robotic Servo Actuator", quantity: 5, unit_price: 2960.10 }
-        ]
-      }
-    },
-    {
-      id: 'Survey Response',
-      name: 'Survey Response',
-      icon: ClipboardList,
-      color: '#8b5cf6',
-      description: 'Parses customer satisfaction scores, qualitative text feedback, Net Promoter Score, and takeaways.',
-      exampleJSON: {
-        respondent_id: "RESP-90421",
-        survey_date: "2026-07-21",
-        satisfaction_score: 9.5,
-        recommend_to_others: true,
-        feedback_text: "The automated JSON extraction pipeline processed all our invoices with extreme accuracy.",
-        key_takeaways: [
-          "Fast processing time",
-          "High confidence precision",
-          "Clean API output"
-        ]
+        receipt_number: 'INV-2024-0715',
+        transaction_date: '2024-07-15',
+        transaction_time: '14:30:15',
+        merchant_name: 'ACME Widget Corporation',
+        merchant_address: '123 Industrial Way, Springfield, IL 62704, USA',
+        merchant_tax_id: '12-3456789',
+        currency: 'USD',
+        line_items: [
+          { description: 'Widget Model X1 - Heavy D.', quantity: 100, unit_price: 150.00, line_total: 15000.00 }
+        ],
+        subtotal: 27975.00,
+        tax_amount: 2238.00,
+        total_amount: 30213.00,
+        payment: { method: 'Wire Transfer', reference_number: 'FNBKUS33' }
       }
     }
   ];
 
-  const currentSchema = schemaDefinitions.find((s) => s.id === selectedSchema) || schemaDefinitions[0];
+  const supportedSchemaDefinitions = schemaDefinitions;
+  const currentSchema = supportedSchemaDefinitions.find((s) => s.id === selectedSchema) || supportedSchemaDefinitions[0];
+
 
   const handleCopyJSON = () => {
     navigator.clipboard.writeText(JSON.stringify(currentSchema.exampleJSON, null, 2));
@@ -210,7 +145,7 @@ export function SchemasModal({ isOpen, onClose, initialType = 'Resume' }) {
         }}>
           {/* Left Navigation Tabs */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-            {schemaDefinitions.map((schema) => {
+            {supportedSchemaDefinitions.map((schema) => {
               const Icon = schema.icon;
               const isSelected = selectedSchema === schema.id;
 

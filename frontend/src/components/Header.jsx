@@ -38,7 +38,7 @@ export function Header({ theme, onToggleTheme, isBackendOnline, onOpenArchitectu
               letterSpacing: '-0.03em',
               color: 'var(--text-primary)',
             }}>
-              PARSE<span style={{ color: 'var(--accent-red)' }}>.AI</span>
+              JSON<span style={{ color: 'var(--accent-red)' }}> — EXTRACTOR</span>
             </span>
 
           </div>

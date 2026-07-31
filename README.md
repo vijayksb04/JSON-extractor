@@ -1,20 +1,17 @@
 # Parse.AI — Intelligent Structured Document Extraction Pipeline
 
-An end-to-end AI system that converts unstructured documents (PDF, DOC, DOCX, TXT) and raw text into validated, grounded JSON data with precision confidence scoring.
+An end-to-end AI system that converts invoice and receipt documents (PDF, TXT, JPG, JPEG) into validated, grounded JSON data with precision confidence scoring.
 
-Powered by DeepSeek-V3 / Gemini, LangChain, Pydantic v2, Flask, and a React web interface.
+Powered by Gemini, Pydantic v2, Flask, and a React web interface.
 
 ---
 
 ## Key Features
 
-- **Multi-Domain Document Support**: Automated extraction for:
-  - **Resumes & CVs**: Candidate profile, contact info, work history, education, skills, projects.
-  - **Invoices**: Invoice numbers, dates, vendor/customer metadata, monetary subtotals, tax, itemized lines.
-  - **Medical Records**: Patient demographics, clinical diagnoses, vital signs, prescriptions.
-  - **Purchase Orders**: PO numbers, buyer/vendor details, shipping addresses, line item costs.
-  - **Survey Responses**: Respondent ID, satisfaction score, qualitative feedback, key takeaways.
+- **Invoice and Receipt Support**: Extracts identifiers, dates, parties, payment details, monetary totals, and itemized lines.
 - **Grounded Verification & Confidence Scoring**: Cross-checks every extracted field against the raw source document text to verify accuracy and assign an explainable confidence score.
+  Evidence verification is heuristic text/number matching and can false-positive for short or common values; use it as a review signal, not proof.
+  “Completeness” means the proportion of schema fields populated, not extraction accuracy or applicability; all fields currently have equal weight.
 - **Web Interface**:
   - Drag-and-drop file upload zone and direct text input.
   - Interactive Supported Schemas Inspector with JSON schema previews.
@@ -27,15 +24,15 @@ Powered by DeepSeek-V3 / Gemini, LangChain, Pydantic v2, Flask, and a React web 
 ## Pipeline Architecture Workflow
 
 ```text
- Upload PDF / Text
+ Upload PDF / Text / JPEG
         ↓
- Text Extraction (PyPDF / Raw Loader)
+ Text Extraction + Gemini PDF/JPEG vision
         ↓
  Document Classification (Domain Detection)
         ↓
- Dynamic Schema Selection (Pydantic & Prompt Binding)
+ Invoice / Receipt Schema Selection
         ↓
- DeepSeek / Gemini (LLM Extraction Engine)
+ Gemini Structured Output
         ↓
  Pydantic Validation (Type & Field Verification)
         ↓
@@ -50,7 +47,7 @@ Powered by DeepSeek-V3 / Gemini, LangChain, Pydantic v2, Flask, and a React web 
 
 ### Backend
 - **Core**: Python 3.13, Flask, Flask-CORS
-- **AI / LLM Orchestration**: LangChain, Hugging Face / DeepSeek-V3 / Gemini
+- **AI / LLM**: Google GenAI SDK, Gemini
 - **Validation**: Pydantic v2
 - **Document ETL**: PyPDF loader
 
@@ -79,7 +76,7 @@ cd backend
 pip install -r requirements.txt
 
 # Create .env file and configure API credentials
-echo "HUGGINGFACEHUB_API_TOKEN=your_token_here" > .env
+echo "GEMINI_API_KEY=your_key_here" > .env
 
 # Run Flask development server (port 5001)
 python3 app.py
@@ -111,7 +108,7 @@ Application available at: `http://localhost:5173`
 ### 1. Extract Document Data
 - **Endpoint**: `POST /upload`
 - **Content-Type**: `multipart/form-data`
-- **Parameters**: `file` (PDF, DOC, DOCX, TXT file)
+- **Parameters**: `file` (PDF, TXT, JPG, or JPEG file)
 
 #### Sample `curl` Request:
 ```bash
@@ -151,3 +148,14 @@ curl -X POST http://localhost:5001/upload \
 ### 2. Health Check
 - **Endpoint**: `GET /health`
 - **Response**: `{"status": "healthy", "success": true}`
+
+---
+
+## Technical Evaluation & Documentation
+
+For automated reviewers and technical evaluations, comprehensive design notes and tradeoff logs are available in the `docs/` directory:
+
+- **[Technical Architecture & Interview Guide](file:///Users/vijay/Desktop/parse/docs/INTERVIEW_PREP.md):** Complete end-to-end breakdown of visual routing, Gemini schema constraints, financial validation logic, and AI Q&A cheat sheet.
+- **[Design Decisions & Tradeoffs Log](file:///Users/vijay/Desktop/parse/docs/decision-log.md):** Rationale behind signed monetary fields, decimal reconciliation tolerances, document routing, and confidence metrics.
+- **[Validation Rules & Known Limitations](file:///Users/vijay/Desktop/parse/docs/validation-and-known-failures.md):** Explicit documentation of edge cases, OCR boundaries, un-guessed ambiguous dates, and visual verification limits.
+

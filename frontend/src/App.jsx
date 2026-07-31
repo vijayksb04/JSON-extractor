@@ -18,7 +18,7 @@ export default function App() {
   // Modals
   const [isArchitectureOpen, setIsArchitectureOpen] = useState(false);
   const [isSchemasOpen, setIsSchemasOpen] = useState(false);
-  const [selectedSchemaType, setSelectedSchemaType] = useState('Resume');
+  const [selectedSchemaType, setSelectedSchemaType] = useState('Invoice');
 
   // Initial Theme Check & Backend Health Check
   useEffect(() => {
@@ -39,7 +39,7 @@ export default function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
-  const handleOpenSchemaModal = (schemaType = 'Resume') => {
+  const handleOpenSchemaModal = (schemaType = 'Invoice') => {
     setSelectedSchemaType(schemaType);
     setIsSchemasOpen(true);
   };
@@ -95,7 +95,7 @@ export default function App() {
         onToggleTheme={handleToggleTheme}
         isBackendOnline={isBackendOnline}
         onOpenArchitecture={() => setIsArchitectureOpen(true)}
-        onOpenSchemas={() => handleOpenSchemaModal('Resume')}
+        onOpenSchemas={() => handleOpenSchemaModal('Invoice')}
       />
 
       {/* Main Page Container */}
@@ -169,7 +169,7 @@ export default function App() {
         color: 'var(--text-muted)',
         fontSize: '0.875rem'
       }}>
-        <p>© 2026 Parse AI • Structured Information Extraction Pipeline • Powered by DeepSeek & LangChain</p>
+        <p>© 2026 JSON - Extractor • Invoice and Receipt Extraction • Powered by Gemini</p>
       </footer>
     </div>
   );

@@ -4,6 +4,7 @@ from config import Config
 from services.extractor import DocumentExtractor
 from services.validator import DocumentValidator
 from services.confidence import ConfidenceScorer
+from exceptions import ExtractionError
 
 from utils.helpers import (
     allowed_file,
@@ -11,7 +12,7 @@ from utils.helpers import (
     remove_file,
 )
 
-from utils.pdf_loader import PDFLoader
+from utils.document_loader import DocumentLoader
 
 
 upload_bp = Blueprint("upload", __name__)
@@ -38,7 +39,7 @@ def upload_document():
     if not allowed_file(file.filename):
         return jsonify({
             "success": False,
-            "message": "Only PDF files are supported."
+            "message": "Only PDF, TXT, JPG, and JPEG files are supported."
         }), 400
 
     file_path = None
@@ -49,18 +50,29 @@ def upload_document():
             Config.UPLOAD_FOLDER
         )
 
-        document_text = PDFLoader.extract_text(file_path)
+        document_text = DocumentLoader.extract_text(file_path)
+        visual_file_path = (
+            file_path
+            if DocumentLoader.should_send_to_gemini(file_path, document_text)
+            else None
+        )
 
-        extraction_result = extractor.extract(document_text)
+        document_type = request.form.get("document_type") or request.args.get("document_type")
+        if document_type:
+            document_type = document_type.strip().lower()
+
+        extraction_result = extractor.extract(
+            document_text,
+            file_path=visual_file_path,
+            document_type=document_type or None,
+        )
 
         validated_result = DocumentValidator(
             document=document_text,
             extracted_data=extraction_result["data"]
         ).validate()
 
-        confidence = ConfidenceScorer(
-            validated_result
-        ).calculate()
+        confidence = ConfidenceScorer(validated_result).calculate()
 
         return jsonify({
             "success": True,
@@ -70,9 +82,24 @@ def upload_document():
             "validated_data": validated_result
         })
 
+    except ValueError as e:
+        return jsonify({
+            "success": False,
+            "error": "unsupported_document_type",
+            "message": str(e)
+        }), 400
+
+    except ExtractionError as e:
+        return jsonify({
+            "success": False,
+            "error": "extraction_failed",
+            "message": str(e)
+        }), 422
+
     except Exception as e:
         return jsonify({
             "success": False,
+            "error": "internal_error",
             "message": str(e)
         }), 500
 
