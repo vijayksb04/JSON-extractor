@@ -1,33 +1,76 @@
 {
-  "document_type": "invoice",
-  "invoice_number": "INV-2026-0891",
-  "issue_date": "2026-07-20",
-  "due_date": "2026-08-20",
-  "seller": {
-    "name": "ACME CLOUD SOLUTIONS INC.",
-    "address": "100 Technology Way, San Jose, CA",
-    "tax_id": "EIN-99823411"
-  },
   "buyer": {
-    "name": "Global Tech Enterprises"
+    "address": "789 Enterprise Blvd, Suite 300, Metropolis, NY 10001, USA",
+    "email": "ap@globexsolutions.net",
+    "name": "Globex Solutions Inc.",
+    "phone": "(555) 987-6543",
+    "tax_id": "98-7654321"
   },
   "currency": "USD",
-  "subtotal": "2450.00",
-  "tax_amount": "196.00",
-  "total_amount": "2646.00",
-  "payment_terms": "Net 30",
+  "discount_amount": null,
+  "document_type": "invoice",
+  "due_date": "2024-08-14",
+  "invoice_number": "INV-2024-0715",
+  "issue_date": "2024-07-15",
   "line_items": [
     {
-      "description": "Enterprise LLM License",
-      "quantity": "1.0",
-      "unit_price": "2000.00",
-      "line_total": "2000.00"
+      "description": "Widget Model X1 - Heavy Duty",
+      "discount_amount": null,
+      "line_total": "15000.0",
+      "quantity": "100",
+      "sku": null,
+      "unit_price": "150.0"
     },
     {
-      "description": "Priority SLA Support Add-on",
-      "quantity": "1.0",
-      "unit_price": "450.00",
-      "line_total": "450.00"
+      "description": "Widget Model Y2 - Premium Finish",
+      "discount_amount": null,
+      "line_total": "11275.0",
+      "quantity": "50",
+      "sku": null,
+      "unit_price": "225.5"
+    },
+    {
+      "description": "Installation Kit (Set of 3)",
+      "discount_amount": null,
+      "line_total": "1350.0",
+      "quantity": "30",
+      "sku": null,
+      "unit_price": "45.0"
+    },
+    {
+      "description": "Expedited Shipping and Handling",
+      "discount_amount": null,
+      "line_total": "350.0",
+      "quantity": "1",
+      "sku": null,
+      "unit_price": "350.0"
     }
-  ]
+  ],
+  "notes": "Please reference Invoice Number INV-2024-0715 with your payment. Thank you for your business!",
+  "payment": {
+    "authorization_code": null,
+    "card_last_four": null,
+    "card_type": null,
+    "cashier": null,
+    "method": "Wire Transfer",
+    "reference_number": null,
+    "register_number": null,
+    "status": null,
+    "terminal_id": null,
+    "transaction_id": null,
+    "upi_id": null,
+    "wallet_name": null
+  },
+  "payment_terms": "Net 30 Days.",
+  "purchase_order_number": "PO-998877",
+  "seller": {
+    "address": "123 Industrial Way, Springfield, IL 62704, USA",
+    "email": "billing@acmewidgets.co",
+    "name": "ACME Widget Corporation",
+    "phone": "(555) 123-4567",
+    "tax_id": "12-3456789"
+  },
+  "subtotal": "27975.0",
+  "tax_amount": "2238.0",
+  "total_amount": "30213.0"
 }
